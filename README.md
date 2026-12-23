@@ -246,6 +246,7 @@ The package includes two example datasets:
 - Brewer, K. R. W., Early, L. J. and Joyce, S. F. (1972). Selecting several samples from a single population. *Australian Journal of Statistics*, 14(3), 231–239.
 - Deming, W. E. and Stephan, F. F. (1940). On a least squares adjustment of a sampled frequency table when the expected marginal totals are known. *The Annals of Mathematical Statistics*, 11(4), 427–444.
 - Gutierrez, H. A. (2009). *Estrategias de muestreo: diseño de encuestas y estimación de parámetros*. Editorial Universidad Santo Tomás.
+- INEC (2025). *Diseño Muestral ENEMDU, Julio 2025*, pp. 20–21. Instituto Nacional de Estadística y Censos, Quito, Ecuador. [PDF](https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Julio_2025/202507_Disenio_Muestral_ENEMDU.pdf)
 - Ohlsson, E. (1995). Coordination of samples using permanent random numbers. In B. G. Cox et al. (eds.), *Business Survey Methods*, 153–169. Wiley.
 - Ohlsson, E. (1998). Sequential Poisson sampling. *Journal of Official Statistics*, 14(2), 149–162.
 - Rosén, B. (1997). On sampling with probability proportional to size. *Journal of Statistical Planning and Inference*, 62(2), 159–191.

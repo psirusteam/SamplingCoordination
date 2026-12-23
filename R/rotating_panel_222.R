@@ -20,11 +20,16 @@
 #' of households of the first PSU of column A. Only the labels change, so the 2-2-2 scheme
 #' and its overlap properties still hold for the households.
 #'
-#' \strong{Example.} This is the type of design used in the ENEMDU 2021-2025 of Ecuador,
-#' a 2(2)2 scheme. With quarterly periods starting in January 2021, the dwellings of the
-#' rotation group \code{A11} are interviewed in January and April 2021, leave the survey in
-#' July and October 2021 (when the dwellings of group \code{A12} enter) and are interviewed
-#' again in January and April 2022.
+#' \strong{Example.} The ENEMDU 2021-2025, the labor force survey of Ecuador, uses a 2(2)2
+#' scheme that rotates both PSUs and dwellings within PSUs, with each PSU divided into two
+#' groups of dwellings (INEC, 2025, pp. 20-21). This corresponds to
+#' \code{household_groups = 2}: in the label \code{A11}, \code{A1} is the PSU and the last
+#' digit is the group of dwellings. The dwellings of the rotation group \code{A11} are
+#' interviewed in January and April 2021, leave the survey in July and October 2021 (when
+#' the dwellings of group \code{A12} enter) and are interviewed again in January and April
+#' 2022. With quarterly periods starting in 2021, columns A, B and D reproduce the labels
+#' published for the first month of each quarter; column C has the same 2-2-2 pattern but
+#' its sub-panels rotate at different dates from the third quarter of 2022.
 #'
 #' \strong{When to use it.} The survey stays longer in the same PSU while each household
 #' still follows the 2-2-2 scheme, so fewer PSUs are needed. This is useful in strata (e.g.
@@ -49,6 +54,11 @@
 #'   Column names correspond to consecutive letters starting from \code{value_initial}.
 #'   Cells are sub-panel labels (e.g. \code{"A1"}) or, when \code{household_groups} is
 #'   given, letter + PSU number + household group (e.g. \code{"A12"}).
+#'
+#' @references
+#' INEC (2025). \emph{Diseño Muestral ENEMDU, Julio 2025}, pp. 20-21. Instituto Nacional de
+#' Estadística y Censos, Quito, Ecuador.
+#' \url{https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2025/Julio_2025/202507_Disenio_Muestral_ENEMDU.pdf}
 #'
 #' @author Jose Fernando Zea Castro <jfzeac at unal.edu.co>,
 #'   Hugo Andres Gutierrez Rojas <andres.gutierrez at cepal.org>,
