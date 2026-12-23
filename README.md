@@ -39,7 +39,7 @@ Define the theoretical rotation structure across periods.
 |---|---|
 | `basic_rotating_panels()` | Basic block of the 4-0-0 or 5-0-0 scheme |
 | `rotating_panels()` | Rotating panels for schemes 4-0-0 (75% overlap between consecutive periods) and 5-0-0 (80%), for any number of periods |
-| `rotating_panel_222()` | Generates rotating panels following the 2-2-2 scheme (50% overlap between contiguous periods) |
+| `rotating_panel_222()` | Generates rotating panels following the 2-2-2 scheme (50% overlap between contiguous periods); `household_groups` keeps several groups of households in the same PSU |
 
 ### 3. PSU assignment
 

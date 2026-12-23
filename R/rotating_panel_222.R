@@ -5,12 +5,50 @@
 #' each unit is observed for 2 consecutive periods, rests for 2 periods, and is observed
 #' again for 2 more periods. The panel guarantees a 50\% overlap between contiguous periods.
 #'
+#' Optionally, \code{household_groups} splits each PSU into groups of households, so that
+#' several consecutive sub-panels of the scheme are taken from the same PSU.
+#'
+#' @details
+#' \strong{Groups of households within a PSU.} By default (\code{household_groups = NULL})
+#' the cells are the sub-panels \code{A1}, \code{A2}, \code{A3}, ... With
+#' \code{household_groups = g}, every \code{g} consecutive sub-panels of a column become
+#' \code{g} groups of households of the same PSU: sub-panel \eqn{n} is relabelled with the
+#' letter of the column, the PSU number \eqn{\lfloor (n - 1) / g \rfloor + 1} and, as last
+#' digit, the household group \eqn{((n - 1) \bmod g) + 1}. For instance, with
+#' \code{household_groups = 2}, \code{A1}, \code{A2}, \code{A3}, \code{A4} become
+#' \code{A11}, \code{A12}, \code{A21}, \code{A22}: \code{A11} and \code{A12} are two groups
+#' of households of the first PSU of column A. Only the labels change, so the 2-2-2 scheme
+#' and its overlap properties still hold for the households.
+#'
+#' \strong{Example.} This is the type of design used in the ENEMDU 2021-2025 of Ecuador,
+#' a 2(2)2 scheme. With quarterly periods starting in January 2021, the dwellings of the
+#' rotation group \code{A11} are interviewed in January and April 2021, leave the survey in
+#' July and October 2021 (when the dwellings of group \code{A12} enter) and are interviewed
+#' again in January and April 2022.
+#'
+#' \strong{When to use it.} The survey stays longer in the same PSU while each household
+#' still follows the 2-2-2 scheme, so fewer PSUs are needed. This is useful in strata (e.g.
+#' regions) with few PSUs, as an alternative to restarting the PSUs cyclically (see
+#' \code{\link{cyclic_panel_adjustment}}) or to refreshing part of the PSUs of the frame.
+#' Each PSU must have enough households to form the \code{g} groups. Even values of
+#' \code{household_groups} are recommended: sub-panels alternate in pairs, and an odd value
+#' places some pairs in two different PSUs.
+#'
+#' \strong{Assigning PSUs.} The PSU is identified by the label without its last digit,
+#' \code{sub("[0-9]$", "", label)}. Use that code, not the complete label, to assign PSUs
+#' (e.g. in \code{\link{assign_PSUs_to_panels}}); otherwise each household group would
+#' receive a different PSU.
+#'
 #' @param n_periods Integer. Total number of periods required (>= 1).
 #' @param value_initial A character indicating the initial letter to be used for the panel
 #'   columns. Default is \code{"A"}.
+#' @param household_groups \code{NULL} (default) or an integer between 1 and 9 with the
+#'   number of groups of households in each PSU. See Details.
 #'
 #' @return A data frame with \code{n_periods} rows and 4 columns, one per rotating subpanel.
 #'   Column names correspond to consecutive letters starting from \code{value_initial}.
+#'   Cells are sub-panel labels (e.g. \code{"A1"}) or, when \code{household_groups} is
+#'   given, letter + PSU number + household group (e.g. \code{"A12"}).
 #'
 #' @author Jose Fernando Zea Castro <jfzeac at unal.edu.co>,
 #'   Hugo Andres Gutierrez Rojas <andres.gutierrez at cepal.org>,
@@ -22,11 +60,23 @@
 #' rotating_panel_222(40, value_initial = "A")
 #' rotating_panel_222(5, value_initial = "A")
 #'
+#' # Two groups of households per PSU: A11 and A12 belong to the same PSU
+#' panel <- rotating_panel_222(16, household_groups = 2)
+#' panel
+#'
+#' # PSU visited in each period (label without the household group)
+#' as.data.frame(lapply(panel, function(x) sub("[0-9]$", "", x)))
+#'
 #' @export
-rotating_panel_222 <- function(n_periods, value_initial = "A") {
+rotating_panel_222 <- function(n_periods, value_initial = "A", household_groups = NULL) {
   
   if (!is.character(value_initial) || nchar(value_initial) != 1 || !grepl("[A-Z]", value_initial)) {
     stop("value_initial must be a single uppercase letter.")
+  }
+  if (!is.null(household_groups) &&
+      (!is.numeric(household_groups) || length(household_groups) != 1 ||
+       !household_groups %in% 1:9)) {
+    stop("household_groups must be NULL or an integer between 1 and 9.")
   }
   
   # Always compute at least 8 periods (minimum required for the 2-2-2 structure),
@@ -56,6 +106,17 @@ rotating_panel_222 <- function(n_periods, value_initial = "A") {
   posicion <- which(LETTERS == value_initial)
   colnames(block) <- LETTERS[posicion:(posicion + 3)]
   row.names(block) <- 1:n_periods
+  
+  # Relabel sub-panels as groups of households within PSUs
+  if (!is.null(household_groups)) {
+    block[] <- lapply(block, function(x) {
+      letter <- sub("[0-9]+", "", x)
+      n      <- as.numeric(sub("[^0-9]+", "", x))
+      first  <- (n - 1) %/% household_groups + 1
+      second <- (n - 1) %%  household_groups + 1
+      paste0(letter, first, second)
+    })
+  }
   
   block
 }
